@@ -26,6 +26,18 @@ This glossary defines key terms used throughout the DroneEngage and Andruav docu
     Camera Module
         The DroneEngage module (``de_camera``) responsible for video streaming and photo capture. Supports Raspberry Pi cameras and USB cameras.
 
+    Capture Module
+        The DroneEngage module (``de_capture``) that opens each camera one time and shares the raw frames with the other modules over the :term:`Frame Bus`. It is the default camera path on new Raspberry Pi images. See :ref:`de-module-capture`.
+
+    Frame Bus
+        Shared-memory rings that carry raw video frames from :term:`Capture Module` to the modules that need video (``de_camera``, ``de_tracker``, ``de_perceive``, ``de_precland``). A module connects to a named channel (for example ``stream`` or ``trk``), not to a camera.
+
+    Precision Landing
+        Landing on an AprilTag pad with a downward camera. ``de_precland`` finds the pad and ``de_mavlink`` sends ``LANDING_TARGET`` to the flight controller. See :ref:`de-module-precland`.
+
+    Perceive
+        The DroneEngage AI detection module (``de_perceive``). It runs YOLO models on the CPU, Hailo, Rockchip NPU or the IMX500 camera. See :ref:`de-module-perceive`.
+
     Comm Module
         The main DroneEngage module (``de_comm``) that connects to the cloud server over the internet and manages communication between all local modules via the :term:`DataBus`.
 

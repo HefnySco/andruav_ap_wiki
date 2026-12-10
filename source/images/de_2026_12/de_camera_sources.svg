@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="430" viewBox="0 0 980 430" font-family="DejaVu Sans, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#444"/>
+    </marker>
+  </defs>
+
+  <!-- NEW PATH -->
+  <rect x="20" y="20" width="940" height="190" rx="10" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="490" y="45" text-anchor="middle" font-size="13" font-weight="bold" fill="#16a34a">NEW PATH — de_capture frame bus (default on RPi images)</text>
+
+  <rect x="40" y="65" width="170" height="60" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="125" y="90" text-anchor="middle" font-size="11" font-weight="bold">de_capture worker</text>
+  <text x="125" y="108" text-anchor="middle" font-size="10">native ring memfd</text>
+
+  <rect x="240" y="65" width="170" height="60" rx="6" fill="#fefce8" stroke="#ca8a04"/>
+  <text x="325" y="90" text-anchor="middle" font-size="11" font-weight="bold">de_capture manager</text>
+  <text x="325" y="108" text-anchor="middle" font-size="10">channel socket: stream.sock</text>
+
+  <rect x="440" y="65" width="230" height="120" rx="8" fill="#fff" stroke="#16a34a"/>
+  <text x="555" y="88" text-anchor="middle" font-size="12" font-weight="bold">de_camera</text>
+  <rect x="455" y="98" width="200" height="36" rx="4" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="555" y="114" text-anchor="middle" font-size="10">CFrameBusChannelClient</text>
+  <text x="555" y="127" text-anchor="middle" font-size="9">connect, request, mmap ring</text>
+  <rect x="455" y="140" width="200" height="36" rx="4" fill="#f0fdf4" stroke="#16a34a"/>
+  <text x="555" y="156" text-anchor="middle" font-size="10">frameBusLoop thread</text>
+  <text x="555" y="169" text-anchor="middle" font-size="9">waitNext -&gt; I420Buffer -&gt; OnFrame</text>
+
+  <rect x="710" y="65" width="230" height="120" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text x="825" y="88" text-anchor="middle" font-size="12" font-weight="bold">shared WebRTC pipeline</text>
+  <text x="825" y="112" text-anchor="middle" font-size="10">OnFrame -&gt; preprocess</text>
+  <text x="825" y="130" text-anchor="middle" font-size="10">fps throttle, stream cap</text>
+  <text x="825" y="148" text-anchor="middle" font-size="10">recorder + broadcaster</text>
+  <text x="825" y="168" text-anchor="middle" font-size="9">identical for both paths</text>
+
+  <line x1="210" y1="95" x2="236" y2="95" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="223" y="87" text-anchor="middle" font-size="9">SCM fd</text>
+  <line x1="410" y1="95" x2="436" y2="95" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="423" y="87" text-anchor="middle" font-size="9">SCM fd</text>
+  <line x1="670" y1="125" x2="706" y2="125" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- OLD PATH -->
+  <rect x="20" y="230" width="940" height="170" rx="10" fill="#fff7ed" stroke="#ea580c"/>
+  <text x="490" y="255" text-anchor="middle" font-size="13" font-weight="bold" fill="#ea580c">LEGACY PATH — V4L2 device (v4l2loopback or direct UVC)</text>
+
+  <rect x="40" y="275" width="170" height="60" rx="6" fill="#dbeafe" stroke="#2563eb"/>
+  <text x="125" y="300" text-anchor="middle" font-size="11" font-weight="bold">/dev/videoN</text>
+  <text x="125" y="318" text-anchor="middle" font-size="10">v4l2loopback or UVC</text>
+
+  <rect x="440" y="275" width="230" height="60" rx="8" fill="#fff" stroke="#ea580c"/>
+  <text x="555" y="300" text-anchor="middle" font-size="12" font-weight="bold">de_camera</text>
+  <text x="555" y="320" text-anchor="middle" font-size="10">V4L2Capturer (libv4l2)</text>
+
+  <rect x="710" y="275" width="230" height="60" rx="8" fill="#f5f3ff" stroke="#7c3aed"/>
+  <text x="825" y="300" text-anchor="middle" font-size="12" font-weight="bold">shared WebRTC pipeline</text>
+  <text x="825" y="320" text-anchor="middle" font-size="10">same OnFrame entry</text>
+
+  <line x1="210" y1="305" x2="436" y2="305" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="323" y="297" text-anchor="middle" font-size="9">open + read</text>
+  <line x1="670" y1="305" x2="706" y2="305" stroke="#444" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- note -->
+  <text x="490" y="418" text-anchor="middle" font-size="10" fill="#555">one camera_list entry picks one source; framebus and V4L2 entries can mix</text>
+</svg>

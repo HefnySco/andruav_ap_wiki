@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="560" viewBox="0 0 980 560" font-family="monospace" font-size="13">
+  <defs>
+    <marker id="a1" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#333"/>
+    </marker>
+    <marker id="a1b" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#1a5fb4"/>
+    </marker>
+  </defs>
+  <style>
+    .box { fill:#f5f5f5; stroke:#333; stroke-width:1.5; rx:6; }
+    .dev { fill:#e8f0fe; stroke:#1a5fb4; }
+    .ai  { fill:#fef3e0; stroke:#b46a00; }
+    .bus { fill:#e6f4ea; stroke:#1e7e34; }
+    .fc  { fill:#f3e8fe; stroke:#7030a0; }
+    .lbl { font-size:12px; fill:#333; }
+    .sm  { font-size:11px; fill:#555; }
+    .hd  { font-size:14px; font-weight:bold; fill:#222; }
+  </style>
+
+  <text x="20" y="26" class="hd">de_precland in the DroneEngage video pipeline</text>
+
+  <!-- de_capture -->
+  <rect x="30" y="60" width="220" height="90" class="box ai"/>
+  <text x="45" y="82" class="hd">de_capture</text>
+  <text x="45" y="100" class="sm">owns the physical camera</text>
+  <text x="45" y="116" class="sm">frame bus rings (memfd)</text>
+  <text x="45" y="132" class="sm">channels: stream / trk / land</text>
+
+  <!-- alternative: direct v4l2 -->
+  <rect x="30" y="180" width="220" height="50" class="box dev"/>
+  <text x="45" y="200" class="lbl">or: v4l2loopback device</text>
+  <text x="45" y="218" class="sm">camera.source = "v4l2" (default)</text>
+
+  <!-- de_precland -->
+  <rect x="330" y="90" width="300" height="150" class="box ai"/>
+  <text x="345" y="114" class="hd">de_precland</text>
+  <text x="345" y="134" class="sm">grab -&gt; AprilTag detect (tag36h11)</text>
+  <text x="345" y="152" class="sm">multi-tag solvePnP -&gt; RMSE gate</text>
+  <text x="345" y="170" class="sm">EMA -&gt; body FRD -&gt; publish</text>
+  <text x="345" y="192" class="sm">forward frames -&gt; output_video_device</text>
+  <text x="345" y="212" class="sm">overlay 6539 -&gt; de_camera</text>
+
+  <!-- loopback -->
+  <rect x="700" y="60" width="230" height="55" class="box dev"/>
+  <text x="715" y="80" class="lbl">v4l2loopback /dev/video5</text>
+  <text x="715" y="98" class="sm">forwarded frames (raw or annotated)</text>
+
+  <!-- de_camera -->
+  <rect x="700" y="150" width="230" height="55" class="box dev"/>
+  <text x="715" y="170" class="lbl">de_camera</text>
+  <text x="715" y="188" class="sm">WebRTC + overlay renderer</text>
+
+  <!-- bus -->
+  <rect x="330" y="330" width="300" height="90" class="box bus"/>
+  <text x="345" y="354" class="hd">de_comm (UDP databus)</text>
+  <text x="345" y="374" class="sm">in : 6536 PRECLAND_ACTION + events cmd</text>
+  <text x="345" y="392" class="sm">out: 6537 TARGET / 6538 STATUS / events</text>
+
+  <!-- mavlink -->
+  <rect x="700" y="330" width="230" height="90" class="box fc"/>
+  <text x="715" y="354" class="hd">de_mavlink</text>
+  <text x="715" y="374" class="sm">6537 -&gt; MAVLink LANDING_TARGET</text>
+  <text x="715" y="392" class="sm">behind its own safety gate</text>
+  <text x="715" y="410" class="sm">de_precland never touches the FC</text>
+
+  <!-- arrows -->
+  <line x1="250" y1="105" x2="325" y2="120" stroke="#333" stroke-width="1.5" marker-end="url(#a1)"/>
+  <text x="255" y="102" class="sm">land.sock (ring fd)</text>
+  <line x1="250" y1="205" x2="325" y2="195" stroke="#333" stroke-width="1.5" marker-end="url(#a1)"/>
+  <text x="255" y="195" class="sm">/dev/videoN</text>
+
+  <line x1="630" y1="87" x2="695" y2="87" stroke="#333" stroke-width="1.5" marker-end="url(#a1)"/>
+  <line x1="815" y1="115" x2="815" y2="147" stroke="#333" stroke-width="1.5" marker-end="url(#a1)"/>
+  <path d="M 630 210 C 680 210 660 180 695 180" stroke="#1a5fb4" stroke-width="1.5" fill="none" marker-end="url(#a1b)"/>
+  <text x="638" y="200" class="sm">6539 shapes (id 9101/9102, t=target)</text>
+
+  <line x1="480" y1="240" x2="480" y2="325" stroke="#1a5fb4" stroke-width="1.5" marker-end="url(#a1b)"/>
+  <line x1="630" y1="375" x2="695" y2="375" stroke="#1a5fb4" stroke-width="1.5" marker-end="url(#a1b)"/>
+
+  <rect x="330" y="460" width="600" height="70" class="box"/>
+  <text x="345" y="482" class="hd">Two ways to feed de_precland on Linux</text>
+  <text x="345" y="502" class="sm">v4l2:  a loopback device written by any producer (legacy).</text>
+  <text x="345" y="518" class="sm">framebus: camera.source="framebus" + frame_bus_socket=/tmp/de_capture/land.sock — no kernel copy.</text>
+</svg>

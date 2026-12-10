@@ -1,153 +1,163 @@
 .. _de-rpi-image-tools-bash:
 
-DE APP Management
+DE App Management
 =================
 
-The **DE APP Management** screen provides quick access to common system administration tasks for your DroneEngage unit. It allows you to control services, manage the camera, run simulators, and perform maintenance operations.
+The **DE App Management** page controls the DroneEngage services of your
+unit. Use it to start and stop the modules, to run the on-board simulator and
+to clean the caches and the logs.
 
-.. image:: ./images/de_rpi_image_app_management.png
-   :alt: DE APP Management Screen
+.. image:: ./images/de_2026_12/cockpit_de_app_management.png
+   :alt: DE App Management page with the service rows, the action selectors and the color legend
    :align: center
+
+|
+
+Open the Page
+-------------
+
+#. Open the admin interface and log in with the ``pi`` user:
+
+   * On your network: ``https://droneengage.local:9090``
+   * On the unit Access Point: ``https://192.168.9.1:9090``
+
+#. In the left menu, click **DE App Management**.
+
+You can also open the page directly:
+
+``https://droneengage.local:9090/de_plugin_bash/de_plugin_bash``
+
+.. note::
+
+   The camera rows (**RPI-CAM**) are not on this page any more. Use the
+   :ref:`DE Cameras <de-rpi-image-tools-cameras>` page for all camera
+   settings.
 
 ----
 
-Available Commands
-------------------
+How to Run a Command
+--------------------
 
-The screen displays a table of available management commands, each with a **Name**, **Description**, and **Run** button.
+Each row has a **Name**, a **Description** and an **Action** column.
 
-Service Control
-^^^^^^^^^^^^^^^
+#. If the row has an **Action** selector, select the action.
+#. Click **Run**.
+#. Read the result in the **Output** area. The row shows **● running**, then
+   **✓ done** or **✗ failed**.
 
-.. list-table::
-   :widths: 25 75
-   :header-rows: 1
+----
 
-   * - Command
-     - Description
-   * - **Enable AutoStart DE**
-     - Enables DroneEngage services to start automatically on boot and restarts them immediately. Use this to activate the system.
-   * - **Disable AutoStart DE**
-     - Disables automatic startup of DroneEngage services. The system will remain inactive until explicitly enabled again.
-   * - **Restart DE**
-     - Restarts all DroneEngage services. Useful after configuration changes or to recover from issues.
-   * - **Stop DE**
-     - Stops all DroneEngage services temporarily. Services will automatically start again on the next system reboot.
+Color Legend
+------------
 
-Camera Control
-^^^^^^^^^^^^^^
+A colored dot before each name, and the color of the **Run** button, show
+the effect of the command:
 
 .. list-table::
-   :widths: 25 75
    :header-rows: 1
+   :widths: 20 80
 
-   * - Command
-     - Description
-   * - **Enable RPI-CAM**
-     - Enables and starts the Raspberry Pi camera service for video streaming.
-   * - **Disable RPI-CAM**
-     - Stops the Raspberry Pi camera service. The service will restart on the next system reboot.
+   * - Legend
+     - Meaning
+   * - **Enable**
+     - Turns something on. Safe.
+   * - **Temporary**
+     - A state change that goes back at the next reboot.
+   * - **Test / Sim**
+     - Simulator actions. No effect on a real drone.
+   * - **Destructive**
+     - Deletes files, or makes a change that stays after a reboot.
 
-Maintenance
-^^^^^^^^^^^
+----
+
+Commands
+--------
+
+The service rows (**DE Services**, **Sound**, **GPIO**, **Telnet**) have the
+same four actions:
 
 .. list-table::
-   :widths: 25 75
    :header-rows: 1
+   :widths: 25 75
 
-   * - Command
+   * - Action
+     - Result
+   * - **Enable AutoStart**
+     - Starts the service now and starts it at each boot.
+   * - **Stop**
+     - Stops the service now. It starts again at the next boot.
+   * - **Restart**
+     - Restarts the service now. The autostart setting does not change.
+   * - **Disable AutoStart**
+     - Stops the service and does not start it at boot.
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 75
+
+   * - Row
      - Description
+   * - **DE Services**
+     - The core services: ``de_communicator``, ``de_mavlink`` and
+       ``de_camera``.
+   * - **Sound**
+     - The sound module (``de_snd``). See :ref:`de-plugin-sound`.
+   * - **GPIO**
+     - The GPIO module (``de_rpi_gpio``). See :ref:`de-plugin-gpio`.
+   * - **Telnet**
+     - A remote terminal on the DroneEngage bus (``de_telnet``). **Destructive.**
+       Do not enable it if you do not know its risk. Set ``allowed_users`` in
+       its configuration file.
+   * - **Drone Simulation**
+     - Runs SITL simulators on the unit. Action: **1 (single drone)**,
+       **2 (two drones)** or **Stop**.
    * - **Clear DE Caches**
-     - Deletes local configuration cache files (``.local`` files). Use this to force the system to apply new configurations on next startup.
+     - Deletes the ``.local`` files, so that the modules read the new
+       configuration. **Destructive.**
    * - **Clear Logs**
-     - Removes all log files from the system. Useful for freeing up disk space or starting fresh logging.
-
-Simulator
-^^^^^^^^^
-
-.. list-table::
-   :widths: 25 75
-   :header-rows: 1
-
-   * - Command
-     - Description
-   * - **Start Simulator**
-     - Starts the on-board drone simulator. Allows you to test the system without connecting an actual drone.
-   * - **Stop Simulator**
-     - Stops all running on-board simulators.
+     - Deletes all the logs. **Destructive.**
 
 ----
 
 Output Area
 -----------
 
-The **Output** section at the bottom of the screen displays real-time feedback from executed commands.
-
-- Shows "Running script..." while a command is executing
-- Displays the script output as it runs in real-time
-- Shows success or error messages upon completion
-- **Clear** button - Clears all output messages from the display
-
-----
-
-Color Coding
-------------
-
-The table rows are color-coded to indicate the impact level of each command:
-
-- **Red rows** - Critical operations that affect system startup behavior (Enable/Disable AutoStart, Camera controls)
-- **Yellow rows** - Service operations that are temporary until reboot (Restart, Stop, Clear Caches)
-- **Gray rows** - Simulator operations (Start/Stop Simulator)
-- **Green rows** - Safe maintenance operations (Clear Logs)
+The **Output** area shows the output of each command while it runs. The
+badge at the top shows **Running…** or **Idle**. Click **Clear** to remove
+the messages.
 
 ----
 
 Typical Workflows
 -----------------
 
-**Initial System Activation:**
+**Start the system and keep it on at boot:**
 
-1. Click **Enable AutoStart DE** to enable and start all services
-2. Verify success in the Output area
-3. The system will now start automatically on every boot
+#. In **DE Services**, select **Enable AutoStart**.
+#. Click **Run**.
+#. Make sure that the Output area shows **✓ done**.
 
-**Testing Without a Drone:**
+**Apply configuration changes:**
 
-1. Click **Start Simulator** to launch the on-board simulator
-2. Use the DroneEngage web client to connect and test features
-3. Click **Stop Simulator** when testing is complete
+#. Change the configuration (for example in :ref:`Account Setup
+   <de-rpi-image-tools-account>` or with the File Navigator).
+#. In **Clear DE Caches**, click **Run**.
+#. In **DE Services**, select **Restart**, then click **Run**.
 
-**Applying Configuration Changes:**
+**Test without a drone:**
 
-1. Make your configuration changes (via Account Setup or config files)
-2. Click **Clear DE Caches** to remove cached configurations
-3. Click **Restart DE** to restart services with new settings
-
-**Temporary Service Stop:**
-
-1. Click **Stop DE** to temporarily halt all services
-2. Perform maintenance or debugging tasks
-3. Click **Restart DE** to resume, or simply reboot the system
-
-**Disabling the System:**
-
-1. Click **Disable AutoStart DE** to prevent services from running
-2. The system will remain inactive even after reboots
-3. Click **Enable AutoStart DE** when ready to reactivate
-
-----
+#. In **Drone Simulation**, select **1 (single drone)**, then click **Run**.
+#. Connect with the WebClient and test.
+#. In **Drone Simulation**, select **Stop**, then click **Run**.
 
 .. warning::
-   **Enable/Disable AutoStart** commands have persistent effects that survive reboots. Use **Stop/Restart** commands for temporary service control.
 
-.. tip::
-   Use the simulator feature to familiarize yourself with the DroneEngage system before connecting to an actual drone.
+   **Enable AutoStart** and **Disable AutoStart** stay after a reboot. Use
+   **Stop** and **Restart** for a temporary change.
 
 ----
 
 Video Tutorials
 ---------------
-
-For step-by-step video guides on using the DE APP Management features, visit the DroneEngage tutorial playlist:
 
 `DroneEngage Video Tutorials <https://www.youtube.com/playlist?list=PLaQ5l-vCXKg_GgTBfKlwrkSAKYYwATW9E>`_

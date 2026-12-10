@@ -39,6 +39,8 @@ Available Tools
    Account Setup </de-rpi-image-tools-account>
    App Management </de-rpi-image-tools-bash>
    Module Updater </de-rpi-image-module-updater>
+   DE Cameras </de-rpi-image-tools-cameras>
+   DE Configurator </de-rpi-image-tools-configurator>
    File Navigator </de-rpi-image-tools-navigator>
    Terminal </de-rpi-image-tools-terminal>
 
@@ -58,9 +60,15 @@ Quick Reference
    * - **Account Setup**
      - Enter DroneEngage credentials and server settings
    * - **App Management**
-     - Start/stop services, enable autostart, run simulator
+     - Start/stop services, enable autostart, run simulator (cameras moved to DE Cameras)
    * - **Module Updater**
      - Update DroneEngage modules to latest versions
+   * - **DE Cameras**
+     - Select the video cameras, turn camera modules on or off, set the Tracker + AI camera
+   * - **DE Configurator**
+     - Make module configuration JSON from a form
+   * - **DE MAVLink Config**
+     - Set the flight controller (MAVLink) connection
    * - **File Navigator**
      - Browse and edit configuration files
    * - **Terminal**

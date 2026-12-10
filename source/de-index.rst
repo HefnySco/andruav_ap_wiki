@@ -38,6 +38,11 @@ DroneEngage is a cloud-based companion computer software for Ardupilot-based dro
    WebClient Module </de-module-webclient>
    MAVLink Module </de-module-mavlink>
    Communication Module </de-module-communication>
+   Capture Module (de_capture) </de-module-capture>
+   AI Detection Module (de_perceive) </de-module-perceive>
+   Visual Tracker Module (de_tracker) </de-module-tracker>
+   Precision Landing Module (de_precland) </de-module-precland>
+   Thermal Camera Module (de_ir_camera) </de-module-thermal>
 
 .. toctree::
    :caption: Configuration

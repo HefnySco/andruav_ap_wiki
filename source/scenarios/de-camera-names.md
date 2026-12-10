@@ -5,6 +5,8 @@
 
 
 
+> **Note:** New Raspberry Pi images use the [Capture Module (de_capture)](../de-module-capture) and the frame bus by default. With de_capture you do not need `v4l2loopback` virtual devices. Select the cameras on the [DE Cameras](../de-rpi-image-tools-cameras) page. The `v4l2loopback` steps on this page are for the legacy camera path.
+
 When multiple cameras are connected to a drone, accessing them by name ensures that the same camera is always referenced, even if the device index changes. This is essential when assigning specific cameras to dedicated tasks.
 
 DroneEngage features a robust camera management system that supports running multiple de_camera modules across different boards. Each board can host its own set of cameras, accessible by name. The only requirement is to assign unique names to all cameras. All de_camera modules communicate with the de_comm Communicator Module, which consolidates them into a single unified list accessible via the WebClient.

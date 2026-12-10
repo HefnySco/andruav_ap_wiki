@@ -56,7 +56,12 @@ Track D page the same day.
 | droneengage_telnet | `droneengage_telnet/` | — (ops tool, no Track U) | `technicals/ops/telnet/` | `README.md` | **skeleton** | 2026-08-29 |
 | droneengage_performance_monitor | `servers/droneengage_performance_monitor/` | — (ops tool, no Track U) | `technicals/ops/performance-monitor/` | `README.md` | **skeleton** | 2026-08-29 |
 | droneengage_wifi_manager | `droneengage_wifi_manager/` | de-rpi-image-tools-wifi.rst (RPi-image tool, different scope) | `technicals/ops/wifi-manager/` | none found — needs a source doc pass before content can be written | **skeleton, blocked** | 2026-08-29 |
-| droneengage_IR_camera | `IR/droneengage_IR_camera/` | — (needs a Track U page: not yet planned) | `technicals/vision/ir-camera/` | `README.md` (no `wiki/`) | **skeleton** | 2026-08-29 |
+| droneengage_IR_camera | `IR/droneengage_IR_camera/` | de-module-thermal.rst | `technicals/vision/ir-camera/` | `README.md` (no `wiki/`) | Track U done, Track D skeleton | 2026-12-10 |
+| droneengage_capture | `droneengage_capture/` | de-module-capture.rst | — (repo `wiki/` is the deep dive) | `README.md`, `wiki/01,07,08` | Track U done | 2026-12-10 |
+| droneengage_precision_landing | `droneengage_precision_landing/` | de-module-precland.rst (+ andruav-de-native) | — | `README.md`, `wiki/01,05,06,07`, de_mavlink `precland` config block | Track U done | 2026-12-10 |
+| droneengage_yolo_ai_generic (de_perceive) | `droneengage_yolo_ai_generic/` | de-module-perceive.rst (+ andruav-de-native) | — | `README.md`, `wiki/*.md` | Track U done (status DEMO) | 2026-12-10 |
+| droneengage_visual_tracker (de_tracker) | `droneengage_visual_tracker/` | de-module-tracker.rst | — | `README.md`, `wiki/AI-driver-ai-track-switching.md` | Track U done (status DEMO) | 2026-12-10 |
+| cockpit-navigator plugins | `../COCKPIT/cockpit-navigator/` | de-rpi-image-tools-cameras.rst, de-rpi-image-tools-configurator.rst | — | `README.md`, plugin UI, TE GL-0443 evidence | done | 2026-12-10 |
 | mi48_lib_c *(dependency of IR camera)* | `IR/mi48_lib_c/` | — (library, no Track U) | `technicals/vision/ir-camera/de-vision-ir-camera-technicals-mi48-lib*.md` | `README.md` + `examples/README.md` | **skeleton** | 2026-08-29 |
 | pysenxor-master *(reference, not a build dep)* | `IR/pysenxor-master/` | — (library, no Track U) | `technicals/vision/ir-camera/de-vision-ir-camera-technicals-pysenxor.md` | `README.md` | **skeleton** | 2026-08-29 |
 
@@ -69,13 +74,13 @@ into the C++ build. All three are documented together under
 folders, since a reader tweaking the IR module needs the dependency's
 API right next to it.
 
+Images added 2026-12-10 live in `images/de_2026_12/` (TE task artifacts GL-0443, CA-0087, GL-0408, WC-0080, AN-0212, plus repo `wiki/diagrams` SVGs).
+
 ## Reserved (excluded from current scope — placeholder only, no folder created)
 
 | Module | Repo path | Planned Track D location | Notes |
 |---|---|---|---|
-| droneengage_tracking | `droneengage_tracking/` | `technicals/vision/tracking/` | has `wiki/` (2 files) ready when unblocked |
 | droneengage_yolo_ai | `droneengage_yolo_ai/` | `technicals/vision/ai-detection/` | has `wiki/messages-documentation.md` |
-| droneengage_yolo_ai_generic | `droneengage_yolo_ai_generic/` | `technicals/vision/ai-detection/` (shares folder with yolo_ai — IMX500 vs ONNX/RKNN variants) | has `wiki/messages-documentation.md` |
 | droneengage_viewlink_module | `droneengage_viewlink_module/` | `technicals/plugins/viewlink/` | no `wiki/`, no README found |
 | droneengage_p2p | `droneengage_p2p/` | `technicals/plugins/p2p/` | no `wiki/` found |
 

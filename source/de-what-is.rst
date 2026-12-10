@@ -26,7 +26,15 @@ Key Features
 
 - Stream video from one or more cameras
 - Record video and capture images on the drone or remotely
-- Support for Raspberry Pi cameras and USB cameras
+- Support for Raspberry Pi cameras (including the IMX500 AI camera) and USB cameras
+- One camera feeds many modules at the same time through :ref:`de_capture <de-module-capture>`
+- Thermal camera with hot-spot detection and RGB + thermal fusion (:ref:`de-module-thermal`)
+
+**Vision & AI** *(demo)*
+
+- AI object detection on the CPU, Hailo-8, Rockchip NPU or the IMX500 camera (:ref:`de-module-perceive`)
+- Visual object tracking with AI lock (:ref:`de-module-tracker`)
+- Precision landing on an AprilTag pad (:ref:`de-module-precland`)
 
 **Fleet Management**
 
@@ -51,6 +59,8 @@ DroneEngage consists of:
 - **Companion Software** - Runs on Raspberry Pi connected to your flight controller
 - **Web Client** - Browser-based ground station for control and monitoring
 - **Camera Module** - Video streaming and recording platform
+- **Capture Module** - Opens each camera one time and shares the frames with the other modules
+- **Vision Modules** - AI detection, visual tracking, precision landing and thermal camera (optional)
 - **Cloud Server** - Connects all components securely over the internet
 
 |
@@ -70,7 +80,9 @@ Requirements
 
 - Camera(s) connected to the Raspberry Pi
 - Xbox/PlayStation controller for remote piloting
-- Sony IMX500 RPI-AI for DroneEngage AI capabilities
+- Sony IMX500 RPI-AI camera, Raspberry Pi 5 with a Hailo-8 / Hailo-8L AI accelerator, or a Rockchip RK3588 board (NPU) for DroneEngage AI capabilities
+- MI48 thermal camera for the thermal module
+- A printed AprilTag landing board and a downward camera for precision landing
 - Additional sensors or payloads (SDR, Light LEDS, Loud Speakers ...etc.)
 
 |

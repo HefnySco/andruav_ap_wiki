@@ -29,6 +29,10 @@ DroneEngage now use one protocol, one WebClient and one account.
    * - ``andruav_phone``
      - Gives the phone parts to the system: the camera, the sound, the
        flash, the screen and the SMS.
+   * - ``de_perceive`` *(test)*
+     - AI object detection on the phone camera. See :ref:`de-module-perceive`.
+   * - ``de_precland`` *(test)*
+     - Precision landing on an AprilTag pad. See :ref:`de-module-precland`.
 
 .. tip::
 
@@ -158,6 +162,37 @@ Tap the **PHONE** tile. The screen has three tabs.
 
 * Control the vehicle with SMS when there is no internet. See
   :ref:`andruav-sms`.
+
+|
+
+AI and Precision Landing on the Phone
+=====================================
+
+.. note::
+
+   These modules are in test. They are proved in SITL with a real phone. They
+   are not proved in flight.
+
+The phone camera feeds a frame bus inside the app, the same way
+:ref:`de_capture <de-module-capture>` does on a Raspberry Pi. The same
+DroneEngage vision modules read it:
+
+* ``de_perceive`` runs YOLO on the phone with the ``onnx`` (CPU) or the
+  ``litert`` (GPU) backend. On the reference phone (Huawei nova, Android 12)
+  it processed about 9.5 frames each second. The time from the capture to the
+  result was about 144 ms.
+* ``de_precland`` finds the AprilTag landing board. The phone-side
+  ``de_mavlink`` checks the safety gate and sends ``LANDING_TARGET`` to the
+  flight controller. The time from the capture to ``LANDING_TARGET`` was
+  about 21 ms (median).
+
+In the test rig below, the phone camera looks at a monitor. The monitor
+shows the camera view of a SITL drone from DroneEngage Studio. The phone
+finds the landing pad and lands the simulated drone.
+
+.. image:: ./images/de_2026_12/andruav_phone_precland_rig.jpg
+   :align: center
+   :alt: Left - Studio camera render of the landing pad; right - the phone back camera looks at the monitor
 
 |
 
